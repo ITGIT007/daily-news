@@ -1,0 +1,17 @@
+{
+ "updatedAt": "2026-12-18T17:40:47.909Z",
+ "articles": 2000,
+ "radar": 7111,
+ "contentFiles": 2928,
+ "tookSec": 312,
+ "last": {
+  "startedAt": "2026-12-18T17:35:35.661Z",
+  "news": "ok",
+  "radar": {
+   "ok": true,
+   "added": 6,
+   "total": 7111,
+   "lastScan": "2026-12-18T17:35:39.333Z"
+  }
+ }
+}
