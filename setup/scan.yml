@@ -1,0 +1,58 @@
+name: Quét tin
+
+on:
+  schedule:
+    - cron: '7,37 * * * *'   # mỗi 30 phút (GitHub có thể chạy trễ vài phút lúc cao điểm)
+  workflow_dispatch:          # bấm "Run workflow" để quét ngay
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: scan
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Lấy dữ liệu hiện có (thư mục data trên nhánh gh-pages)
+        run: |
+          mkdir -p store
+          if git ls-remote --exit-code --heads origin gh-pages >/dev/null 2>&1; then
+            git clone -q --depth 1 --branch gh-pages "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" old
+            [ -d old/data ] && cp -r old/data/. store/
+            rm -rf old
+          fi
+
+      - name: Quét RSS + AI Radar + tải toàn văn
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node scanner/run.js store
+
+      - name: Dựng trang
+        run: |
+          node scanner/build.js store _site
+
+      - name: Đăng lên nhánh gh-pages (1 commit duy nhất, không phình lịch sử)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd _site
+          git init -q -b gh-pages
+          git config user.name "news-bot"
+          git config user.email "news-bot@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Dữ liệu lúc $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gh-pages
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" >/dev/null || echo "Không yêu cầu dựng lại Pages được — GitHub sẽ tự dựng"

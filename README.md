@@ -8,7 +8,7 @@
 ```
 GitHub Actions (mỗi 30 phút)                     GitHub Pages (điện thoại mở)
 ┌──────────────────────────────┐                ┌────────────────────────────────┐
-│ scanner/run.js               │  nhánh `data`  │ index.html  (giao diện cũ)     │
+│ scanner/run.js               │  nhánh gh-pages│ index.html  (giao diện cũ)     │
 │  └ chạy app/Code.gs gốc      │ ─────────────▶ │ runtime.js  (thay google.script│
 │     · lấy RSS 21 nguồn       │   JSON         │              .run)             │
 │     · AI Radar 24 nguồn      │                │ gas-worker.js: chạy Code.gs    │
@@ -26,19 +26,19 @@ GitHub Actions (mỗi 30 phút)                     GitHub Pages (điện thoạ
 
 | Dữ liệu | Vị trí |
 |---|---|
-| Bài viết (giữ 2.000 bài mới nhất) | nhánh `data` → `sheets/Articles.json` |
-| Tin AI Radar (không tự xoá) | nhánh `data` → `sheets/AIRadar.json` |
-| Nguồn tin, nguồn AI Radar | nhánh `data` → `sheets/Config.json`, `sheets/AIRadarSources.json` |
-| Từ khoá spam, cài đặt mặc định | nhánh `data` → `sheets/SpamKeywords.json`, `sheets/AppSettings.json` |
-| Toàn văn bài đã tải sẵn | nhánh `data` → `content/<mã>.json` |
-| Tình trạng nguồn, nhật ký lỗi, bản tin AI | nhánh `data` → `props.json` |
+| Bài viết (giữ 2.000 bài mới nhất) | nhánh `gh-pages` → `data/` `sheets/Articles.json` |
+| Tin AI Radar (không tự xoá) | nhánh `gh-pages` → `data/` `sheets/AIRadar.json` |
+| Nguồn tin, nguồn AI Radar | nhánh `gh-pages` → `data/` `sheets/Config.json`, `sheets/AIRadarSources.json` |
+| Từ khoá spam, cài đặt mặc định | nhánh `gh-pages` → `data/` `sheets/SpamKeywords.json`, `sheets/AppSettings.json` |
+| Toàn văn bài đã tải sẵn | nhánh `gh-pages` → `data/` `content/<mã>.json` |
+| Tình trạng nguồn, nhật ký lỗi, bản tin AI | nhánh `gh-pages` → `data/` `props.json` |
 | Thao tác riêng của bạn: đã lưu, đọc sau, xoá, ghim, cài đặt, khoá Gemini | trình duyệt trên từng máy (localStorage + IndexedDB) |
 
-Nhánh `data` được ghi đè mỗi lượt quét: chỉ còn 1 commit, nên repo không phình to.
+Nhánh `gh-pages` (trang web + dữ liệu) được ghi đè mỗi lượt quét: chỉ còn 1 commit, nên repo không phình to.
 
 ## Sửa nguồn tin
 
-Sửa `sheets/Config.json` (tin tức) hoặc `sheets/AIRadarSources.json` (AI Radar) trên nhánh `data` ngay trên GitHub.
+Sửa `sheets/Config.json` (tin tức) hoặc `sheets/AIRadarSources.json` (AI Radar) trong thư mục `data/` của nhánh `gh-pages` ngay trên GitHub.
 Mỗi dòng: `[tên, url RSS, topic, nhãn, bật(true/false), ưu tiên]`. Lượt quét kế tiếp sẽ dùng cấu hình mới.
 Bật/tắt nguồn trong app chỉ có tác dụng hiển thị trên máy đó.
 

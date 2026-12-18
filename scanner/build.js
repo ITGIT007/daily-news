@@ -35,6 +35,6 @@ fs.copyFileSync(app('manifest.webmanifest'), path.join(OUT, 'manifest.webmanifes
 fs.cpSync(app('icons'), path.join(OUT, 'icons'), { recursive: true });
 put('.nojekyll', '');
 
-// Dữ liệu (bỏ file nhật ký lỗi tải nội bộ)
-fs.cpSync(DATA, path.join(OUT, 'data'), { recursive: true, filter: s => !/content-fail\.json$|[\\/]\.git([\\/]|$)/.test(s) });
+// Dữ liệu (cả trạng thái của bộ quét — lượt sau đọc lại từ đây)
+fs.cpSync(DATA, path.join(OUT, 'data'), { recursive: true, filter: s => !/[\\/]\.git([\\/]|$)/.test(s) });
 console.log('✅ Đã dựng ' + OUT + ' (build ' + BUILD + ')');
